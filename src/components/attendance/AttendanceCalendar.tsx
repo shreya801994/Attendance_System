@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Calendar } from '../ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { CalendarDays, Users, CheckCircle, XCircle } from 'lucide-react';
+import { CalendarDays, CheckCircle, XCircle } from 'lucide-react';
 
 interface AttendanceRecord {
   date: string;
@@ -19,7 +19,6 @@ interface AttendanceCalendarProps {
 }
 
 export default function AttendanceCalendar({ 
-  studentId, 
   studentName, 
   attendanceData, 
   onDateSelect,

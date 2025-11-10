@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import AttendanceCalendar from '../attendance/AttendanceCalendar';
-import { 
-  Calendar, 
+import {  
   TrendingUp, 
   Clock, 
   AlertTriangle,
@@ -41,7 +40,6 @@ interface StudentDashboardProps {
 export default function StudentDashboard({ user }: StudentDashboardProps) {
   const [attendanceRecords, setAttendanceRecords] = useState<AttendanceRecord[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
   useEffect(() => {
     // Mock attendance data for the student
@@ -120,11 +118,7 @@ export default function StudentDashboard({ user }: StudentDashboardProps) {
 
   // Check attendance requirement (75% minimum)
   const isAttendanceAdequate = overallAttendance >= 75;
-  const classesNeededFor75 = Math.max(0, Math.ceil((0.75 * totalClasses) - presentClasses));
-
-  const handleDateSelect = (date: Date) => {
-    setSelectedDate(date);
-  };
+  const classesNeededFor75 = Math.max(0, Math.ceil((0.75 * totalClasses) - presentClasses))
 
   const getAttendanceStatus = () => {
     if (overallAttendance >= 90) return { color: 'text-green-600', icon: CheckCircle, text: 'Excellent' };
@@ -225,7 +219,6 @@ export default function StudentDashboard({ user }: StudentDashboardProps) {
             studentId={user.id}
             studentName={user.name}
             attendanceData={attendanceRecords}
-            onDateSelect={handleDateSelect}
             viewMode="student"
           />
         </div>
